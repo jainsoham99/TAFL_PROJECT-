@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Halting Problem — TAFL</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="window-controls">
+        <span class="wc wc-red"></span>
+        <span class="wc wc-yellow"></span>
+        <span class="wc wc-green"></span>
+      </div>
+      <span class="topbar-filename">halting_problem.tafl</span>
+    </div>
+    <div class="topbar-center">
+      <span class="breadcrumb">TAFL</span>
+      <span class="bc-sep">›</span>
+      <span class="breadcrumb">Computability Theory</span>
+      <span class="bc-sep">›</span>
+      <span class="breadcrumb active" id="bc-current">Code Analyzer</span>
+    </div>
+    <div class="topbar-right">
+      <div class="status-pill" id="status-pill">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-text" id="status-text">Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+
+    <nav class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-glyph">∅</span>
+        <span class="logo-label">Halting</span>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sn-item active" data-page="analyzer">
+          <div class="sn-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <span class="sn-label">Analyzer</span>
+          <span class="sn-num">01</span>
+        </li>
+        <li class="sn-item" data-page="paradox">
+          <div class="sn-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <span class="sn-label">Paradox</span>
+          <span class="sn-num">02</span>
+        </li>
+        <li class="sn-item" data-page="proof">
+          <div class="sn-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <span class="sn-label">Proof</span>
+          <span class="sn-num">03</span>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="sf-tag">Turing · 1936</div>
+        <div class="sf-undecidable">UNDECIDABLE</div>
+      </div>
+    </nav>
+
+    <div class="main-wrap">
+
+      <!-- PAGE: ANALYZER -->
+      <section class="page active" id="page-analyzer">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Mock Code Analyzer</h1>
+            <p class="page-sub">Pick a program and run <code>HALT_ANALYZER</code> to see if it terminates.</p>
+          </div>
+          <div class="page-kbd"><kbd>Space</kbd> run &nbsp;·&nbsp; <kbd>Esc</kbd> clear</div>
+        </div>
+        <div class="program-grid" id="program-grid"></div>
+        <div class="analyzer-bar">
+          <button class="run-btn" id="run-btn" disabled>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Run HALT_ANALYZER
+          </button>
+          <span class="run-hint" id="run-hint">No program selected</span>
+          <div class="run-spacer"></div>
+          <button class="ghost-btn" id="clear-btn">clear output</button>
+        </div>
+        <div class="terminal" id="terminal">
+          <div class="terminal-topbar">
+            <div class="terminal-dots"><span></span><span></span><span></span></div>
+            <span class="terminal-title">HALT_ANALYZER — output</span>
+            <span class="terminal-mode" id="terminal-mode">idle</span>
+          </div>
+          <div class="terminal-body" id="terminal-body">
+            <div class="term-line dim">$ HALT_ANALYZER &lt;program&gt;</div>
+            <div class="term-line muted">Waiting for input...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: PARADOX -->
+      <section class="page" id="page-paradox">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">The Self-Referential Paradox</h1>
+            <p class="page-sub">What happens when <code>HALT_ANALYZER</code> analyzes itself?</p>
+          </div>
+        </div>
+        <div class="paradox-flow">
+          <div class="pf-block" id="pfb-assume">
+            <div class="pf-comment">// assumption</div>
+            <p class="pf-text">Suppose <code class="hl-blue">HALT_ANALYZER(P, I)</code> exists and always gives a correct answer:</p>
+            <div class="pf-returns">
+              <div class="pf-return-row">→ returns <span class="badge badge-halts">HALTS</span> &nbsp;if P terminates on input I</div>
+              <div class="pf-return-row">→ returns <span class="badge badge-loops">LOOPS</span> &nbsp;if P runs forever on input I</div>
+            </div>
+          </div>
+          <div class="pf-arrow">↓</div>
+          <div class="pf-block" id="pfb-build">
+            <div class="pf-comment">// we build an adversary program</div>
+            <pre class="pf-code">def PARADOX(P):
+    if HALT_ANALYZER(P, P) == "HALTS":
+        loop_forever()       <span class="code-comment"># do the opposite</span>
+    else:
+        halt_immediately()   <span class="code-comment"># do the opposite</span></pre>
+          </div>
+          <div class="pf-arrow">↓</div>
+          <div class="pf-block" id="pfb-question">
+            <div class="pf-comment">// the key question</div>
+            <p class="pf-text">What happens when we call <code class="hl-purple">PARADOX(PARADOX)</code>?</p>
+            <p class="pf-muted">HALT_ANALYZER must give some answer. Explore a case:</p>
+          </div>
+          <div class="paradox-cases">
+            <button class="case-btn case-halts" id="case-halts-btn" onclick="triggerParadox('halts')">
+              <span class="case-tag">Case A</span>
+              <span class="case-body">HALT_ANALYZER says<br/><code>PARADOX(PARADOX) → HALTS</code></span>
+              <span class="case-arrow">→</span>
+            </button>
+            <button class="case-btn case-loops" id="case-loops-btn" onclick="triggerParadox('loops')">
+              <span class="case-tag">Case B</span>
+              <span class="case-body">HALT_ANALYZER says<br/><code>PARADOX(PARADOX) → LOOPS</code></span>
+              <span class="case-arrow">→</span>
+            </button>
+          </div>
+          <div class="paradox-reveal hidden" id="paradox-reveal"></div>
+          <button class="ghost-btn reset-btn hidden" id="paradox-reset" onclick="resetParadox()">↺ &nbsp;Reset paradox</button>
+        </div>
+      </section>
+
+      <!-- PAGE: PROOF -->
+      <section class="page" id="page-proof">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Turing's Proof by Contradiction</h1>
+            <p class="page-sub">Step through the argument that makes <code>HALT_ANALYZER</code> impossible.</p>
+          </div>
+        </div>
+        <div class="proof-wrap">
+          <div class="proof-sidebar">
+            <div class="proof-toc" id="proof-toc"></div>
+          </div>
+          <div class="proof-main">
+            <div id="proof-card" class="proof-card"></div>
+            <div class="proof-nav">
+              <button class="nav-btn" id="prev-btn" disabled>← Prev</button>
+              <span class="step-counter" id="step-counter">1 / 6</span>
+              <button class="nav-btn nav-btn-next" id="next-btn">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
